@@ -3,29 +3,37 @@ package com.miniredis.core;
 import com.miniredis.storage.KeyValueStore;
 
 import java.util.Objects;
-
-/******************************
- Developer Name: Harshvardhan Tibile
- Developer Contact:harshvardhantibile08@gmail.com
- Created ON: 12/14/26 9:35 PM
- Project Name: mini-redis
- ******************************/
+import java.util.Set;
 public class MiniRedisEngine {
     private final KeyValueStore store;
 
     public MiniRedisEngine(KeyValueStore store) {
         this.store = Objects.requireNonNull(store,"store must not be null");
     }
-    public void Set(String Key,String Value){
-        store.set(Key,Value);
+    private void validateKey(String key) {
+        if((key == null || key.isBlank())){
+            throw new IllegalArgumentException("key must not be null or blank");
+        }
     }
-    public String Get(String Key){
-        return store.get(Key);
+
+    public void set(String key,String value){
+        validateKey(key);
+        Objects.requireNonNull(value,"value  must not be null");
+        store.set(key,value);
     }
-    public boolean delete(String Key){
-        return store.delete(Key);
+    public String get(String key){
+        validateKey(key);
+        return store.get(key);
     }
-    public boolean exits(String Key){
-        return store.exists(Key);
+    public boolean delete(String key){
+        validateKey(key);
+        return store.delete(key);
+    }
+    public boolean exists(String key){
+        validateKey(key);
+        return store.exists(key);
+    }
+    public Set<String> keys(){
+        return store.keys();
     }
 }

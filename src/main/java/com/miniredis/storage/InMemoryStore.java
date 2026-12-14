@@ -1,38 +1,41 @@
 package com.miniredis.storage;
 
+import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
-
-/******************************
- Developer Name: Harshvardhan Tibile
- Developer Contact:harshvardhantibile08@gmail.com
- Created ON: 12/14/26 9:25 PM
- Project Name: mini-redis
- ******************************/
 public class InMemoryStore implements KeyValueStore{
     private final Map<String,String> database;
 
     public InMemoryStore(Map<String, String> database) {
         this.database = database;
     }
-    @Override
-    public void set(String Key, String value) {
-        this.database.put(Key, value);
+    public InMemoryStore(){
+        this.database = new HashMap<>();
     }
 
     @Override
-    public String get(String Key) {
-        return database.get(Key);
+    public void set(String key, String value) {
+            String key1 = key.toLowerCase();
+            this.database.put(key1, value);
     }
 
     @Override
-    public boolean delete(String Key) {
-        return database.remove(Key) != null;
+    public String get(String key) {
+        String key1 = key.toLowerCase();
+        return database.get(key1);
+    }
+
+    @Override
+    public boolean delete(String key) {
+        String key1 = key.toLowerCase();
+        return database.remove(key1) != null;
     }
 
     @Override
     public boolean exists(String Key) {
-        return database.containsKey(Key);
+        String key1 = Key.toLowerCase();
+        return database.containsKey(key1);
     }
 
     @Override
