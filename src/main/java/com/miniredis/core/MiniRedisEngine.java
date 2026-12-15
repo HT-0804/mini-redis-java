@@ -1,13 +1,14 @@
 package com.miniredis.core;
 
+import com.miniredis.cache.LRUCache;
 import com.miniredis.storage.KeyValueStore;
 
 import java.util.Objects;
 import java.util.Set;
 public class MiniRedisEngine {
-    private final KeyValueStore store;
+    private final LRUCache store;
 
-    public MiniRedisEngine(KeyValueStore store) {
+    public MiniRedisEngine(LRUCache store) {
         this.store = Objects.requireNonNull(store,"store must not be null");
     }
     private void validateKey(String key) {
