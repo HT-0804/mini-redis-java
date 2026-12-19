@@ -11,16 +11,16 @@ public class MiniRedisEngine {
     public MiniRedisEngine(LRUCache store) {
         this.store = Objects.requireNonNull(store,"store must not be null");
     }
-    private void validateKey(String key) {
+    private void validateKey(Object key) {
         if((key == null || key.isBlank())){
             throw new IllegalArgumentException("key must not be null or blank");
         }
     }
 
-    public void set(String key,String value){
+    public void set(Object key,Object value){
         validateKey(key);
         Objects.requireNonNull(value,"value  must not be null");
-        store.set(key,value);
+        store.put(key,value);
     }
     public String get(String key){
         validateKey(key);

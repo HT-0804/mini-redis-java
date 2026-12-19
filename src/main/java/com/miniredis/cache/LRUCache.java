@@ -6,9 +6,9 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
 
-public class LRUCache implements KeyValueStore {
+public class LRUCache<K, V> implements KeyValueStore {
     private final int capacity ;
-    private final Map<String,String> cache;
+    private final Map<K,V> cache;
 
     public LRUCache(int capacity) {
         if(capacity <= 0){
@@ -25,27 +25,27 @@ public class LRUCache implements KeyValueStore {
     }
 
     @Override
-    public void set(String key, String value) {
-        cache.put(key,value);
+    public Object get(Object Key) {
+        return null;
     }
 
     @Override
-    public String get(String key) {
-        return  cache.get(key);
+    public boolean delete(Object Key) {
+        return false;
     }
 
     @Override
-    public boolean delete(String key) {
-        return cache.remove(key) != null;
+    public boolean exists(Object Key) {
+        return false;
     }
 
     @Override
-    public boolean exists(String key) {
-        return cache.containsKey(key);
+    public void put(Object key, Object Value, long ttlMillis) {
+
     }
 
     @Override
-    public Set<String> keys() {
-        return Set.copyOf(cache.keySet());
+    public Set keys() {
+        return Set.of();
     }
 }
